@@ -101,13 +101,24 @@ if (false) {
 	 * Real calls:
 	 *
 	 *     FleekDash\Extension\ExtensionAssets::renderScriptTags( ['htmx', 'alpinejs'] );
+	 *     FleekDash\Extension\ExtensionAssets::renderLinkTags( [ FleekDash\Extension\ExtensionAssets::FLEEK_UI ] );
 	 *     FleekDash\Extension\ExtensionAssets::url( 'htmx' );
 	 *
-	 * Handles: ExtensionAssets::HTMX ('htmx'), ExtensionAssets::ALPINE
+	 * Script handles: ExtensionAssets::HTMX ('htmx'), ExtensionAssets::ALPINE
 	 * ('alpinejs'); pinned versions live in ExtensionAssets::VERSIONS.
 	 * scriptTag($handle, $attrs) merges caller attrs over handle defaults
 	 * (Alpine defaults to defer) filtered by an allowlist - src, on* and
 	 * unknown names are dropped. scriptTags()/renderScriptTags() take a
 	 * list of handles and skip unknown ones.
+	 *
+	 * Stylesheet handles: ExtensionAssets::FLEEK_UI ('fleek-ui') - the
+	 * scoped Fleek UI bundle (theme tokens + utilities + fui-* classes +
+	 * the .fleek-ui base reset). linkTag($handle, $attrs) emits one
+	 * <link rel="stylesheet"> with the same allowlist filtering (rel/href
+	 * are never caller-settable); linkTags()/renderLinkTags() take a list
+	 * of handles and skip unknown ones. Hosts may carry a partial backport
+	 * that has renderLinkTags() without the handle constant, so gate with
+	 * defined( 'FleekDash\Extension\ExtensionAssets::FLEEK_UI' ) as well as
+	 * method_exists().
 	 */
 }

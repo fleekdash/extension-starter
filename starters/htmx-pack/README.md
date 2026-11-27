@@ -53,6 +53,9 @@ as the host shell. Rules for authoring views:
 
 - `<body class="fleek-ui">` (or any wrapper element) opts into the
   scoped base reset + typography - outside it, nothing is reset.
+  The root is the scoping boundary only: Tailwind utilities apply to
+  its descendants, never to the `.fleek-ui` element itself - put layout
+  classes on a child (as `<main class="... p-6">` does here).
 - Compose **Tailwind utilities** + **`fui-*` component classes**
   (`fui-btn`, `fui-input`, `fui-card`, `fui-badge`, `fui-skeleton`).
 - **Never write a hex color, a custom color class, or a pack

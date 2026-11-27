@@ -44,12 +44,15 @@ function fleekdash_htmxpack_register(): void
 
     // Functional gate: the pack needs ExtensionAssets with the
     // stylesheet API regardless of what FLEEKDASH_VERSION claims.
+    // The view also reads the FLEEK_UI handle constant - a partial
+    // backport can ship the method without it, so gate on both.
     // Surface the rejection instead of skipping silently.
     if (!\class_exists(FLEEKDASH_HTMXPACK_ASSETS)
-        || !\method_exists(FLEEKDASH_HTMXPACK_ASSETS, 'renderLinkTags')) {
+        || !\method_exists(FLEEKDASH_HTMXPACK_ASSETS, 'renderLinkTags')
+        || !\defined(FLEEKDASH_HTMXPACK_ASSETS . '::FLEEK_UI')) {
         \add_action('admin_notices', static function (): void {
             echo '<div class="notice notice-error"><p>'
-                . \esc_html__('HTMX Pack requires a newer FleekDash (ExtensionAssets stylesheet API missing) - update FleekDash and reload.', 'fleekdash-htmxpack')
+                . \esc_html__('The HTMX Pack requires a newer version of FleekDash. Update FleekDash and reload this page.', 'fleekdash-htmxpack')
                 . '</p></div>';
         });
         return;

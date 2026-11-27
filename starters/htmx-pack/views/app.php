@@ -11,7 +11,8 @@
 defined('ABSPATH') || exit;
 
 if (!\class_exists('FleekDash\Extension\ExtensionAssets')
-    || !\method_exists('FleekDash\Extension\ExtensionAssets', 'renderLinkTags')) {
+    || !\method_exists('FleekDash\Extension\ExtensionAssets', 'renderLinkTags')
+    || !\defined('FleekDash\Extension\ExtensionAssets::FLEEK_UI')) {
     \wp_die(\esc_html__('This pack needs a newer FleekDash version. Please update FleekDash and reload this page.', 'fleekdash-htmxpack'));
 }
 
@@ -69,10 +70,10 @@ window.hxpErrorMessage = function (xhr) {
 </script>
 </head>
 <body
-    class="fleek-ui p-6"
+    class="fleek-ui"
     hx-headers='<?php echo \esc_attr(\wp_json_encode(['X-WP-Nonce' => $rest_nonce])); ?>'
 >
-    <main class="mx-auto flex max-w-xl flex-col gap-4">
+    <main class="mx-auto flex max-w-xl flex-col gap-4 p-6">
         <header class="flex items-center justify-between gap-3">
             <h1 class="text-xl font-semibold"><?php \esc_html_e('HTMX Pack - Notes', 'fleekdash-htmxpack'); ?></h1>
             <button

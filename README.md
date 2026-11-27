@@ -16,9 +16,8 @@ extension-starter/
 ├── fleekdash.json           kind:app manifest: Hub card, requirements,
 │                            settings fields, declarative routes, native
 │                            pages, data sources
-├── extension-starter.php    WP plugin bootstrap: Requires Plugins header,
-│                            lifecycle hooks, demo REST endpoints, legacy
-│                            Registry fallback
+├── extension-starter.php    WP plugin bootstrap: Requires Plugins header
+│                            + demo REST endpoints
 ├── pages/app.html           iframe entry: theme CSS preload + fleekdash-sdk.js
 ├── src/                     React app: SDK init, THEME_CHANGED listener,
 │                            getIntegrationSettings + getWordPressData demos
@@ -42,9 +41,11 @@ extension-starter/
    - `extension-starter.php` to `<slug>.php`
    - the `extension-starter` id and route path in `fleekdash.json` — including
      the `ext.extension-starter.<name>` data-source ids and the
-     `extension-starter/v1` REST namespace in `extension-starter.php`
+     `extension-starter/v1` REST namespace in `extension-starter.php`. The
+     same `ext.<id>.<name>` strings are repeated as widget `items[].id`
+     bindings inside `pages[].content.config.widgets` - rename them too or
+     the widgets silently render empty against sources that no longer exist.
    - the `INTEGRATION_ID` constant in `src/App.tsx` (it must match the new manifest id)
-   - the legacy fallback in `extension-starter.php`: integration id, name, description, tags, settings, and route path
    - `FLEEKDASH_STARTER_*` constants and `fleekdash_starter_*` function names
    - the plugin header (name, description, URIs)
 3. **Build:** `pnpm install && pnpm build`. Confirm `dist/pages/app.html`
@@ -85,15 +86,17 @@ It is validated by FleekDash's `ExtensionManifest::validate()` at runtime and
 by CI here against `contracts/schema/fleekdash-manifest.schema.json`. Keep
 the `$schema` key in place and your editor autocompletes every field.
 
-### Two ways an extension registers
+### Registration
 
-Modern FleekDash (>= 2.6.7) carries `ExtensionAppRegistrar`, which reads the
-manifest's `routes` and registers them automatically. The
-`Registry::register()` call in `extension-starter.php` is a dormant fallback
-for older hosts only: it never runs when the declarative registrar exists,
-and it mirrors the manifest field for field so an old host produces the
-identical stored manifest. Once your minimum FleekDash version ships the
-registrar, the fallback can be deleted entirely.
+`ExtensionAppRegistrar` reads the manifest's `routes` and `pages` (with
+`ExtensionPageProvisioner` and `ExtensionDataSourceRegistry` handling native
+pages and `data_sources`) and registers everything automatically - there is no PHP
+registration call in this starter. Extensions that must support hosts
+predating the registrar can ship a dormant `Registry::register()` fallback
+guarded by `class_exists('FleekDash\Extension\ExtensionAppRegistrar')`
+(see `starters/htmx-pack/bootstrap.php` for an imperative registration that
+is intentionally always-on: its `component_url` needs `admin_url()`, which
+the manifest cannot express).
 
 ### Native pages and data sources
 
